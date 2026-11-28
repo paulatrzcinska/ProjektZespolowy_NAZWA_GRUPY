@@ -7,6 +7,7 @@ import { useAuth } from "../auth/AuthContext";
 import { Alert } from "../components/ui/Alert";
 import { Button } from "../components/ui/Button";
 import { Input } from "../components/ui/Input";
+import { FIELD_LIMITS } from "../lib/fieldLimits";
 import { Spinner } from "../components/ui/Spinner";
 import { TextArea } from "../components/ui/TextArea";
 import { useCart } from "../hooks/useCart";
@@ -145,6 +146,7 @@ export function CheckoutPage() {
 
             <Input
               label="Imię i nazwisko na przesyłce"
+              maxLength={FIELD_LIMITS.fullName}
               name="shipName"
               autoComplete="shipping name"
               required
@@ -153,6 +155,7 @@ export function CheckoutPage() {
             />
             <Input
               label="Ulica i numer"
+              maxLength={FIELD_LIMITS.addressLine}
               name="shipLine1"
               autoComplete="address-line1"
               required
@@ -161,6 +164,7 @@ export function CheckoutPage() {
             />
             <Input
               label="Dopisek (np. mieszkanie)"
+              maxLength={FIELD_LIMITS.addressLine}
               name="shipLine2"
               autoComplete="address-line2"
               value={shipLine2}
@@ -169,6 +173,7 @@ export function CheckoutPage() {
             <div className="grid gap-5 sm:grid-cols-2">
               <Input
                 label="Kod pocztowy"
+                maxLength={FIELD_LIMITS.postalCode}
                 name="shipPostal"
                 autoComplete="postal-code"
                 required
@@ -177,6 +182,7 @@ export function CheckoutPage() {
               />
               <Input
                 label="Miasto"
+                maxLength={FIELD_LIMITS.city}
                 name="shipCity"
                 autoComplete="address-level2"
                 required
@@ -186,6 +192,7 @@ export function CheckoutPage() {
             </div>
             <Input
               label="Kraj"
+              maxLength={FIELD_LIMITS.country}
               name="shipCountry"
               autoComplete="country-name"
               required
@@ -194,6 +201,7 @@ export function CheckoutPage() {
             />
             <TextArea
               label="Uwagi do zamówienia (opcjonalnie)"
+              maxLength={FIELD_LIMITS.orderNotes}
               name="notes"
               placeholder="Np. zadzwoń przed dostawą…"
               value={notes}

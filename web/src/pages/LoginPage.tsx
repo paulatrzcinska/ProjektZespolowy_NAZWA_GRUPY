@@ -5,6 +5,7 @@ import { useAuth } from "../auth/AuthContext";
 import { Alert } from "../components/ui/Alert";
 import { Button } from "../components/ui/Button";
 import { Input } from "../components/ui/Input";
+import { FIELD_LIMITS } from "../lib/fieldLimits";
 import { cn } from "../lib/cn";
 
 export function LoginPage() {
@@ -108,6 +109,7 @@ export function LoginPage() {
         >
           <Input
             label="E-mail"
+            maxLength={FIELD_LIMITS.email}
             name="email"
             type="email"
             autoComplete="email"
@@ -118,6 +120,7 @@ export function LoginPage() {
           {mode === "register" ? (
             <Input
               label="Imię i nazwisko (opcjonalnie)"
+              maxLength={FIELD_LIMITS.fullName}
               name="fullName"
               autoComplete="name"
               value={fullName}
