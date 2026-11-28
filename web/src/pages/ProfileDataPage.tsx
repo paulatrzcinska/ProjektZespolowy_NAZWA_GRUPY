@@ -6,6 +6,7 @@ import { useAuth } from "../auth/AuthContext";
 import { Alert } from "../components/ui/Alert";
 import { Button } from "../components/ui/Button";
 import { Input } from "../components/ui/Input";
+import { FIELD_LIMITS } from "../lib/fieldLimits";
 
 function toNull(s: string): string | null {
   const t = s.trim();
@@ -133,6 +134,7 @@ export function ProfileDataPage() {
 
         <Input
           label="Imię i nazwisko"
+          maxLength={FIELD_LIMITS.fullName}
           name="fullName"
           autoComplete="name"
           value={fullName}
@@ -151,6 +153,7 @@ export function ProfileDataPage() {
 
         <Input
           label="Imię i nazwisko na przesyłce"
+          maxLength={FIELD_LIMITS.fullName}
           name="shipName"
           autoComplete="shipping name"
           value={shipName}
@@ -158,6 +161,7 @@ export function ProfileDataPage() {
         />
         <Input
           label="Ulica i numer"
+          maxLength={FIELD_LIMITS.addressLine}
           name="shipLine1"
           autoComplete="address-line1"
           value={shipLine1}
@@ -165,6 +169,7 @@ export function ProfileDataPage() {
         />
         <Input
           label="Dopisek (np. mieszkanie)"
+          maxLength={FIELD_LIMITS.addressLine}
           name="shipLine2"
           autoComplete="address-line2"
           value={shipLine2}
@@ -173,6 +178,7 @@ export function ProfileDataPage() {
         <div className="grid gap-5 sm:grid-cols-2">
           <Input
             label="Kod pocztowy"
+            maxLength={FIELD_LIMITS.postalCode}
             name="shipPostal"
             autoComplete="postal-code"
             value={shipPostal}
@@ -180,6 +186,7 @@ export function ProfileDataPage() {
           />
           <Input
             label="Miasto"
+            maxLength={FIELD_LIMITS.city}
             name="shipCity"
             autoComplete="address-level2"
             value={shipCity}
@@ -188,6 +195,7 @@ export function ProfileDataPage() {
         </div>
         <Input
           label="Kraj"
+          maxLength={FIELD_LIMITS.country}
           name="shipCountry"
           autoComplete="country-name"
           value={shipCountry}
@@ -228,6 +236,7 @@ export function ProfileDataPage() {
         >
           <Input
             label="Aktualne hasło"
+            maxLength={FIELD_LIMITS.password}
             name="currentPassword"
             type="password"
             autoComplete="current-password"
@@ -237,6 +246,7 @@ export function ProfileDataPage() {
           />
           <Input
             label="Nowe hasło"
+            maxLength={FIELD_LIMITS.password}
             name="newPassword"
             type="password"
             autoComplete="new-password"
@@ -247,6 +257,7 @@ export function ProfileDataPage() {
           />
           <Input
             label="Powtórz nowe hasło"
+            maxLength={FIELD_LIMITS.password}
             name="confirmPassword"
             type="password"
             autoComplete="new-password"
