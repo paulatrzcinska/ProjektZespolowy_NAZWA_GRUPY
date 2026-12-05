@@ -48,7 +48,7 @@ export function HomePage() {
       <section className="mb-12 max-w-3xl lg:mb-16">
         <p className="mb-4 inline-flex items-center gap-2 text-[0.6875rem] font-semibold uppercase tracking-[0.2em] text-subtle">
           <Sparkles className="size-3.5" aria-hidden />
-          Dla Twojego psa
+          Dla Twojego psa · v1.0.0-LIVE-DEMO
         </p>
         <h1 className="font-display text-4xl font-semibold tracking-tight text-ink sm:text-5xl lg:text-[3.25rem]">
           Z Dech Pies — sklep dla Twojego psa
