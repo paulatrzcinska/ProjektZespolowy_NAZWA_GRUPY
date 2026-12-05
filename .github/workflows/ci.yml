@@ -32,7 +32,7 @@ jobs:
           # Gitleaks inspects commit history, not only the current tree.
           fetch-depth: 0
       - name: Scan commits for leaked credentials
-        uses: gitleaks/gitleaks-action@v2
+        uses: gitleaks/gitleaks-action@v3
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITLEAKS_ENABLE_SUMMARY: "true"
